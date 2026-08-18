@@ -1,1 +1,690 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Experts | Satendra Singh</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#030712;
+    color:white;
+    line-height:1.6;
+}
+
+body:before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#1647ff;
+    filter:blur(180px);
+    opacity:.12;
+    top:-150px;
+    right:-100px;
+    z-index:-1;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* NAVBAR */
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(3,7,18,.85);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #172033;
+}
+
+.navbar{
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#287cff;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:#cbd5e1;
+    font-size:14px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#4d8dff;
+}
+
+.btn{
+    display:inline-block;
+    padding:13px 22px;
+    border-radius:10px;
+    background:linear-gradient(90deg,#1769ff,#713cff);
+    font-weight:bold;
+    font-size:14px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(46,105,255,.3);
+}
+
+/* HERO */
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:50px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 15px;
+    border:1px solid #245cff;
+    border-radius:30px;
+    color:#66a0ff;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:clamp(45px,7vw,82px);
+    line-height:.95;
+    margin-bottom:25px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#1d70ff,#8a3cff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    color:#a9b4c7;
+    max-width:600px;
+    font-size:17px;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn-outline{
+    display:inline-block;
+    padding:12px 22px;
+    border:1px solid #334155;
+    border-radius:10px;
+    color:#dbe5f5;
+}
+
+.profile{
+    height:480px;
+    width:100%;
+    max-width:400px;
+    margin:auto;
+    border-radius:35px;
+    background:
+    radial-gradient(circle at 50% 20%,#195cff,transparent 35%),
+    linear-gradient(145deg,#111827,#050810);
+    border:1px solid #24344e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 0 80px rgba(29,92,255,.15);
+}
+
+.profile-inner{
+    width:250px;
+    height:330px;
+    border-radius:120px 120px 30px 30px;
+    background:linear-gradient(145deg,#172033,#05070c);
+    border:1px solid #345b9e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#6fa0ff;
+    text-align:center;
+    padding:30px;
+}
+
+.profile-inner strong{
+    font-size:28px;
+}
+
+/* SECTIONS */
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title small{
+    color:#548cff;
+    font-weight:bold;
+}
+
+.section-title h2{
+    font-size:40px;
+    margin-top:8px;
+}
+
+/* SERVICES */
+.services{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.card{
+    background:rgba(11,18,32,.8);
+    border:1px solid #1c2a40;
+    border-radius:18px;
+    padding:28px 20px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    border-color:#316cff;
+    box-shadow:0 15px 40px rgba(24,75,190,.15);
+}
+
+.icon{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    font-size:16px;
+}
+
+.card p{
+    color:#8794a9;
+    font-size:13px;
+    margin-top:8px;
+}
+
+/* ABOUT */
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.box{
+    background:#080f1c;
+    border:1px solid #1b293e;
+    border-radius:22px;
+    padding:35px;
+}
+
+.box h3{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.box p{
+    color:#9ba8bb;
+}
+
+.skills{
+    margin-top:20px;
+}
+
+.skill{
+    margin-bottom:18px;
+}
+
+.skill-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.bar{
+    height:7px;
+    background:#172235;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.bar span{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg,#126bff,#813cff);
+    border-radius:10px;
+}
+
+/* PORTFOLIO */
+.portfolio{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.project{
+    min-height:230px;
+    border-radius:18px;
+    border:1px solid #21304a;
+    background:linear-gradient(145deg,#101a2c,#050910);
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:end;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.project:hover{
+    transform:scale(1.02);
+}
+
+.project h3{
+    margin-top:10px;
+}
+
+.project p{
+    color:#8794a9;
+    font-size:13px;
+}
+
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:35px;
+}
+
+.stat{
+    text-align:center;
+    padding:30px;
+    background:#080f1c;
+    border:1px solid #1b293e;
+    border-radius:18px;
+}
+
+.stat h3{
+    font-size:35px;
+    color:#4d8cff;
+}
+
+/* CONTACT */
+.contact-box{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    padding:60px 30px;
+    background:linear-gradient(145deg,#0c1627,#050912);
+    border:1px solid #233450;
+    border-radius:25px;
+}
+
+.contact-box p{
+    color:#9ca9bb;
+    margin:15px auto 25px;
+}
+
+.contact-links{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+/* FOOTER */
+footer{
+    border-top:1px solid #172235;
+    padding:30px 0;
+    text-align:center;
+    color:#738096;
+    font-size:13px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+    .nav-links{
+        display:none;
+    }
+
+    .hero-grid,
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        padding-top:50px;
+    }
+
+    .profile{
+        height:380px;
+    }
+
+    .services{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .portfolio{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+    .services,
+    .portfolio,
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:65px 0;
+    }
+
+    .section-title h2{
+        font-size:32px;
+    }
+
+    h1{
+        font-size:48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container navbar">
+    <div class="logo"><span>AI</span> EXPERTS</div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn">Let's Work Together</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div>
+    <div class="badge">WELCOME TO AI EXPERTS</div>
+
+    <h1>
+        DESIGN.<br>
+        <span class="gradient">DEVELOP.</span><br>
+        GROW.
+    </h1>
+
+    <p>
+        Hi, I'm <strong>Satendra Singh</strong> — a Web Developer &
+        Graphic Designer helping brands create powerful digital experiences.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#portfolio" class="btn">View My Work →</a>
+        <a href="#contact" class="btn-outline">Contact Me →</a>
+    </div>
+</div>
+
+<div class="profile">
+    <div class="profile-inner">
+        <div>
+            <strong>SS</strong><br>
+            <small>Satendra Singh</small>
+        </div>
+    </div>
+</div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+
+<div class="section-title">
+    <small>WHAT I DO</small>
+    <h2>My Services</h2>
+</div>
+
+<div class="services">
+
+<div class="card"><div class="icon">🎨</div><h3>Graphic Design</h3><p>Creative visual designs for brands.</p></div>
+
+<div class="card"><div class="icon">✦</div><h3>Logo Design</h3><p>Professional and memorable logos.</p></div>
+
+<div class="card"><div class="icon">🖼️</div><h3>Poster Design</h3><p>Eye-catching promotional posters.</p></div>
+
+<div class="card"><div class="icon">📱</div><h3>Social Media Design</h3><p>Engaging social media creatives.</p></div>
+
+<div class="card"><div class="icon">▶</div><h3>YouTube Thumbnail</h3><p>High-click-through thumbnails.</p></div>
+
+<div class="card"><div class="icon">🎬</div><h3>Video Editing</h3><p>Modern and engaging video edits.</p></div>
+
+<div class="card"><div class="icon">📊</div><h3>PPT / Presentation</h3><p>Professional presentations.</p></div>
+
+<div class="card"><div class="icon">💻</div><h3>Website Design</h3><p>Modern UI/UX website designs.</p></div>
+
+<div class="card"><div class="icon">&lt;/&gt;</div><h3>Website Development</h3><p>Responsive websites for businesses.</p></div>
+
+<div class="card"><div class="icon">🌐</div><h3>Landing Pages</h3><p>Conversion-focused landing pages.</p></div>
+
+<div class="card"><div class="icon">🏢</div><h3>Business Website</h3><p>Complete online presence for brands.</p></div>
+
+<div class="card"><div class="icon">📍</div><h3>Google Business Profile</h3><p>Local business profile setup.</p></div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT + SKILLS -->
+<section id="about">
+<div class="container">
+
+<div class="about-grid">
+
+<div class="box">
+    <small class="gradient">ABOUT ME</small>
+    <h3>Hi, I'm Satendra Singh</h3>
+
+    <p>
+        I'm a Web Developer & Graphic Designer focused on creating
+        modern websites, attractive graphics and strong digital
+        identities for businesses and creators.
+    </p>
+
+    <br>
+
+    <p>
+        My goal is simple — combine creativity and technology to
+        turn ideas into professional digital experiences.
+    </p>
+</div>
+
+<div class="box" id="skills">
+    <small class="gradient">MY SKILLS</small>
+    <h3>Skills & Technologies</h3>
+
+    <div class="skills">
+
+        <div class="skill">
+            <div class="skill-top"><span>HTML</span><span>90%</span></div>
+            <div class="bar"><span style="width:90%"></span></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-top"><span>CSS</span><span>85%</span></div>
+            <div class="bar"><span style="width:85%"></span></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-top"><span>JavaScript</span><span>75%</span></div>
+            <div class="bar"><span style="width:75%"></span></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-top"><span>Graphic Design</span><span>95%</span></div>
+            <div class="bar"><span style="width:95%"></span></div>
+        </div>
+
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+<div class="container">
+
+<div class="section-title">
+    <small>MY WORK</small>
+    <h2>Featured Projects</h2>
+</div>
+
+<div class="portfolio">
+
+<div class="project">
+    <div class="icon">🎨</div>
+    <h3>Brand Identity</h3>
+    <p>Logo & branding project</p>
+</div>
+
+<div class="project">
+    <div class="icon">🔥</div>
+    <h3>Creative Poster</h3>
+    <p>Social media campaign</p>
+</div>
+
+<div class="project">
+    <div class="icon">💻</div>
+    <h3>Business Website</h3>
+    <p>Modern responsive website</p>
+</div>
+
+<div class="project">
+    <div class="icon">▶️</div>
+    <h3>YouTube Design</h3>
+    <p>Thumbnail & channel branding</p>
+</div>
+
+<div class="project">
+    <div class="icon">📱</div>
+    <h3>Social Media</h3>
+    <p>Marketing creatives</p>
+</div>
+
+<div class="project">
+    <div class="icon">🚀</div>
+    <h3>Landing Page</h3>
+    <p>Conversion-focused design</p>
+</div>
+
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <h3>50+</h3>
+        <p>Projects Completed</p>
+    </div>
+
+    <div class="stat">
+        <h3>30+</h3>
+        <p>Happy Clients</p>
+    </div>
+
+    <div class="stat">
+        <h3>100%</h3>
+        <p>Creative Focus</p>
+    </div>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+
+<div class="contact-box">
+    <small class="gradient">GET IN TOUCH</small>
+    <h2>Let's Work Together</h2>
+
+    <p>
+        Have a project in mind? Let's create something amazing together.
+    </p>
+
+    <div class="contact-links">
+        <a class="btn" href="mailto:YOUR_EMAIL@gmail.com">Email Me</a>
+        <a class="btn-outline" href="https://wa.me/YOUR_NUMBER">WhatsApp</a>
+    </div>
+</div>
+
+</div>
+</section>
+
+<footer>
+    © 2026 AI Experts — Satendra Singh | Web Developer & Graphic Designer
+</footer>
+
+</body>
+</html>
